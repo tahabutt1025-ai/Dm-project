@@ -18,8 +18,11 @@ Algorithms Included:
 #include <iostream>
 #include <ctime>
 #include <cstdlib>
+#include <climits>
 
 using namespace std;
+
+const int MAX_ARRAY_SIZE = 50;
 
 /* ---------- Global Variables ---------- */
 int comparisonCount = 0;
@@ -146,7 +149,7 @@ void mergeSort(int arr[], int left, int right)
 {
     if (left < right) 
     {
-        int mid = (left + right) / 2;
+        int mid = left + (right - left) / 2;
         mergeSort(arr, left, mid);
         mergeSort(arr, mid + 1, right);
         mergeArrays(arr, left, mid, right);
@@ -191,15 +194,31 @@ void quickSort(int arr[], int low, int high)
 int main() 
 {
     int option;
-    int arr[50];
+    int arr[MAX_ARRAY_SIZE];
     int size;
     do{
     cout << "===== Sorting Algorithm Visualizer =====\n";
-    cout << "Enter number of elements (max 50): ";
+    cout << "Enter number of elements (max " << MAX_ARRAY_SIZE << "): ";
     cin >> size;
+    if (cin.fail() || size < 1 || size > MAX_ARRAY_SIZE) {
+        cin.clear();
+        cin.ignore(INT_MAX, '\n');
+        cout << "Invalid size. Please enter a number between 1 and " << MAX_ARRAY_SIZE << ".\n\n";
+        continue;
+    }
     cout << "Enter elements:\n";
-    for (int i = 0; i < size; i++)
+    bool inputError = false;
+    for (int i = 0; i < size; i++) {
         cin >> arr[i];
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(INT_MAX, '\n');
+            cout << "Invalid input. Please enter integers only.\n\n";
+            inputError = true;
+            break;
+        }
+    }
+    if (inputError) continue;
     cout << "\nOriginal Array:\n";
     displayArray(arr, size);
     
@@ -212,6 +231,12 @@ int main()
     cout << "6. Exit\n";
     cout << "Choice: ";
     cin >> option;
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(INT_MAX, '\n');
+        cout << "Invalid choice. Please enter a number.\n\n";
+        continue;
+    }
     clock_t start = clock();
     switch (option) 
     {
@@ -234,8 +259,8 @@ int main()
         cout<<"Existing Program! Good Bye";
         return 0;
         default:
-            cout << "Invalid option!\n";
-            return 0;
+            cout << "Invalid option! Please select 1-6.\n";
+            break;
             
     }
     
